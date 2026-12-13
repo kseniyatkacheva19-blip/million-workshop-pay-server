@@ -101,7 +101,7 @@ const server = http.createServer(async (req, res) => {
       Amount: amount,
       OrderId: orderId,
       Description: WORKSHOP_DESCRIPTION,
-      SuccessURL: "https://t.me/+tMZGODrBQLE4OWJi",
+      SuccessURL: process.env.WORKSHOP_SUCCESS_URL || "https://t.me/+tMZGODrBQLE4OWJi",
     };
 
     const token = buildToken(initParams, process.env.TBANK_PASSWORD);
