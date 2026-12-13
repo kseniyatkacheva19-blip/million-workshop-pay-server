@@ -7,6 +7,8 @@ const path = require("path");
 const ALLOWED_ORIGIN = "https://workshop.neurocreator.site";
 const TERMINAL_KEY = "1788278749846";
 const WORKSHOP_AMOUNT_KOPECKS = 149000; // 1490 rubles
+const TEST_CHECKOUT_PATH = "/init-workshop-test";
+const TEST_CHECKOUT_KOPECKS = 100;
 const WORKSHOP_DESCRIPTION = "Участие в воркшопе «Нейрокреатор со своей ИИ-командой»";
 const PORT = process.env.PORT || 3000;
 
@@ -65,7 +67,8 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.url !== "/" && req.url !== "/init") {
+  const isTestCheckout = req.url === TEST_CHECKOUT_PATH;
+  if (req.url !== "/" && req.url !== "/init" && !isTestCheckout) {
     res.writeHead(404, { "Content-Type": "application/json", ...cors });
     res.end(JSON.stringify({ Success: false, Message: "Not found" }));
     return;
@@ -90,11 +93,12 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    const amount = isTestCheckout ? TEST_CHECKOUT_KOPECKS : WORKSHOP_AMOUNT_KOPECKS;
     const orderId = "ws-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
 
     const initParams = {
       TerminalKey: TERMINAL_KEY,
-      Amount: WORKSHOP_AMOUNT_KOPECKS,
+      Amount: amount,
       OrderId: orderId,
       Description: WORKSHOP_DESCRIPTION,
       SuccessURL: "https://t.me/+tMZGODrBQLE4OWJi",
@@ -108,9 +112,9 @@ const server = http.createServer(async (req, res) => {
       Items: [
         {
           Name: WORKSHOP_DESCRIPTION,
-          Price: WORKSHOP_AMOUNT_KOPECKS,
+          Price: amount,
           Quantity: 1,
-          Amount: WORKSHOP_AMOUNT_KOPECKS,
+          Amount: amount,
           Tax: "none",
         },
       ],
