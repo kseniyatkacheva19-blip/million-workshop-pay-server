@@ -6,9 +6,7 @@ const path = require("path");
 
 const ALLOWED_ORIGIN = "https://workshop.neurocreator.site";
 const TERMINAL_KEY = "1788278749846";
-const WORKSHOP_AMOUNT_KOPECKS = 149000; // 1490 rubles
-const TEST_CHECKOUT_PATH = "/init-workshop-test";
-const TEST_CHECKOUT_KOPECKS = 100;
+const WORKSHOP_AMOUNT_KOPECKS = 169000; // 1690 rubles
 const WORKSHOP_DESCRIPTION = "Участие в воркшопе «Нейрокреатор со своей ИИ-командой»";
 const PORT = process.env.PORT || 3000;
 
@@ -67,8 +65,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const isTestCheckout = req.url === TEST_CHECKOUT_PATH;
-  if (req.url !== "/" && req.url !== "/init" && !isTestCheckout) {
+  if (req.url !== "/" && req.url !== "/init") {
     res.writeHead(404, { "Content-Type": "application/json", ...cors });
     res.end(JSON.stringify({ Success: false, Message: "Not found" }));
     return;
@@ -93,7 +90,12 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const amount = isTestCheckout ? TEST_CHECKOUT_KOPECKS : WORKSHOP_AMOUNT_KOPECKS;
+    const amount = WORKSHOP_AMOUNT_KOPECKS;
+    if (payload.expectedAmount !== amount) {
+      res.writeHead(409, { "Content-Type": "application/json", ...cors });
+      res.end(JSON.stringify({ Success: false, Message: "Цена обновилась. Перезагрузите страницу перед оплатой." }));
+      return;
+    }
     const orderId = "ws-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
 
     const initParams = {
