@@ -7,7 +7,7 @@ const path = require("path");
 const ALLOWED_ORIGIN = "https://workshop.neurocreator.site";
 const TERMINAL_KEY = "1788278749846";
 const WORKSHOP_AMOUNT_KOPECKS = 149000; // 1490 rubles
-const WORKSHOP_DESCRIPTION = "Участие в воркшопе «Нейрокреатор на миллион»";
+const WORKSHOP_DESCRIPTION = "Участие в воркшопе «Нейрокреатор со своей ИИ-командой»";
 const PORT = process.env.PORT || 3000;
 
 const rootCa = fs.readFileSync(path.join(__dirname, "russian_trusted_root_ca.pem"), "utf8");
